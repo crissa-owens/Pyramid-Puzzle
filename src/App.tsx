@@ -5,7 +5,7 @@ import  Ring  from "./components/ring/ring";
 
 type RodName = "rod1" | "rod2" | "rod3";
 
-const App: React.FC = () => {
+function App(): React.JSX.Element {
   // State for each rod: arrays of ring widths
   const [rod1Rings, setRod1Rings] = useState<number[]>([]);
   const [rod2Rings, setRod2Rings] = useState<number[]>([]);
