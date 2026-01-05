@@ -1,0 +1,37 @@
+.ring {
+  position: absolute;
+  display: flex;
+  height: 3vh;
+  border-radius: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  cursor: grab;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.ring.shake {
+  animation: shake 0.4s ease;
+}
+
+.ring:active {
+  cursor: grabbing;
+  animation: none;
+}
+
+.ring:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(15,23,42,0.12);
+}
+
+.ring.dragging {
+  opacity: 0.9;
+  transform: scale(1.04) rotate(-2deg);
+}

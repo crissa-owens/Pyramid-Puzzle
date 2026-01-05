@@ -1,0 +1,94 @@
+/* header.css */
+.header-container {
+  text-align: center;
+  margin-bottom: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.app-header {
+  margin-top: 1vh;
+  width: 30%;
+  justify-self: center;
+}
+
+.app-header h1 {
+  font-size: 3rem;
+  font-weight: 1000;
+  margin: 0.4rem 0;
+  background: linear-gradient(90deg, #FF6B6B 15%, #FF924C 30%, #FFD93D 45%, #6BCB77 50%, #00C9A7 60%, #4D96FF 75%, #9D4EDD 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.controls select,
+.controls button {
+  font: 0.95rem Inter, system-ui, Arial;
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--control-bg);
+  color: var(--text);
+  transition: background-color 0.15s, transform 0.08s;
+  text-align: center;
+}
+
+.controls select:hover,
+.controls button:hover {
+  background-color: var(--control-hover);
+  cursor: pointer;
+  transform: translateY(-1px);
+}
+
+.move-counter {
+  align-self: center;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.button-bar {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.75rem 0 1rem 0;
+  width: 600px;
+  max-width: 760px;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+  border-radius: 20px;
+}
+
+.button-bar button,
+.button-bar select{
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.button-bar button:hover,
+.button-bar select:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.button-bar button:focus {
+  outline: 3px solid rgba(0,123,255,0.12);
+  outline-offset: 3px;
+}
+.button-bar select:focus {
+  outline: 3px solid rgba(0,123,255,0.12);
+  outline-offset: 3px;
+}

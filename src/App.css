@@ -1,42 +1,95 @@
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+  color: var(--text);
+  font-family: sans-serif;
+
+  display: flex;
+  flex-direction: column;   /* stack header and main vertically */
+}
+
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
+  flex: 1;                  /* take full height */
+  display: flex;
+  flex-direction: column;
+}
+
+.main-area {
+  flex: 1;                  /* rods area grows */
+  display: flex;
+  justify-content: space-evenly; /* spread rods across */
+  align-items: flex-end;    /* rods sit at bottom */
+  width: 100%;
+}
+
+.puzzle-container, .instructions {
+  background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+  border-radius: 12px;
   padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 100vh;
+  width: 100%;
+  margin: 2rem auto;
+}
+@media (max-width: 600px) {
+  .main-area {
+    flex-direction: column; /* stack rods vertically on small screens */
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+.moves {
+  justify-self: center;
   text-align: center;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-top: 1vh;
+  position: absolute;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.instructions h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #FF6B6B, #FFD93D);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.instructions ul {
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+  counter-reset: item;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.instructions li {
+  margin: 0.65rem 0;
+  padding-left: 1.75rem;
+  position: relative;
+  line-height: 1.5;
+  color: var(--text);
+  font-size: 0.95rem;
+  counter-increment: item;
 }
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+.instructions li:before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: linear-gradient(135deg, #FF6B6B, #FF924C);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
 }

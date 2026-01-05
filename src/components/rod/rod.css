@@ -1,0 +1,34 @@
+
+.rod {
+  width: 2vh;
+  min-height: 28vh;
+  background: linear-gradient(180deg, #c9a66b 0%, #b58f4a 100%);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding-top: 1vh;
+  position: relative;
+  box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06), 0 6px 18px rgba(0,0,0,0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rod:hover {
+  transform: translateY(-3px);
+}
+
+.rod-base {
+  width: 24vh;
+  height: 2vh;
+  background: linear-gradient(90deg, #8e6942, #6f4e2b);
+  border-radius: 10px;
+  position: relative;
+  bottom: -1.6vh;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.rod.drag-over {
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  transform: translateY(-6px);
+}
+

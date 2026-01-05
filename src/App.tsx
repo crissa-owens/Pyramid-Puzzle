@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./App.css";
 import Rod from "./components/rod/rod";
 import  Ring  from "./components/ring/ring";
+import Header from "./components/header/header";
 
 type RodName = "rod1" | "rod2" | "rod3";
 
@@ -14,9 +15,8 @@ function App(): React.JSX.Element {
   const [moves, setMoves] = useState(0);
   const [ringsVariant, setRingsVariant] = useState<"three" | "five" | "seven">("three");
   const [instructionsVisible, setInstructionsVisible] = useState(true);
+  
 
-  const [selectedRod, setSelectedRod] = useState<RodName | null>(null);
-  const [hoveredRod, setHoveredRod] = useState<RodName | null>(null);
 
   // Helper to get/set rods
   const getRings = (rod: RodName) =>
@@ -33,15 +33,21 @@ function App(): React.JSX.Element {
     if (rod1Rings.length || rod2Rings.length || rod3Rings.length) return;
 
     let rings: number[] = [];
-    if (ringsVariant === "three") rings = [200, 175, 150];
-    else if (ringsVariant === "five") rings = [200, 175, 150, 125, 100];
-    else rings = [200, 175, 150, 125, 100, 75, 50];
+    if (ringsVariant === "three") {
+      rings = [200, 175, 150];
+    
+    } else if (ringsVariant === "five") {
+      rings = [200, 175, 150, 125, 100];
+    
+    } else {
+      rings = [200, 175, 150, 125, 100, 75, 50];
+    
+    }
 
     setRod1Rings(rings);
     setRod2Rings([]);
     setRod3Rings([]);
     setMoves(0);
-    setSelectedRod(null);
   };
 
   // Reset game
@@ -50,99 +56,78 @@ function App(): React.JSX.Element {
     setRod2Rings([]);
     setRod3Rings([]);
     setMoves(0);
-    setSelectedRod(null);
-  };
-
-  // Handle rod clicks
-  const onRodClick = (rod: RodName) => {
-    if (!selectedRod) {
-      setSelectedRod(rod);
-    } else {
-      moveRing(selectedRod, rod);
-      setSelectedRod(null);
-    }
   };
 
   // Move logic
   const moveRing = (source: RodName, destination: RodName) => {
-    const sourceRings = [...getRings(source)];
-    const destRings = [...getRings(destination)];
+  if (source === destination) return;
 
-    if (!sourceRings.length) {
-      alert("Source rod is empty.");
-      return;
-    }
+  const sourceRings = [...getRings(source)];
+  const destRings = [...getRings(destination)];
 
-    const ring = sourceRings.pop()!;
-    if (destRings.length && destRings[destRings.length - 1] < ring) {
-      alert("Cannot place larger ring on smaller ring.");
-      sourceRings.push(ring);
-      return;
-    }
+  if (!sourceRings.length) return;
 
-    destRings.push(ring);
-    setRings(source, sourceRings);
-    setRings(destination, destRings);
-    setMoves(prev => prev + 1);
+  const ring = sourceRings.pop()!;
+  if (destRings.length && destRings[destRings.length - 1] < ring) {
+    alert("Cannot place larger ring on smaller ring.");
+    sourceRings.push(ring);
+    return;
+  }
 
-    // Check for win
-    const winCount = ringsVariant === "three" ? 3 : ringsVariant === "five" ? 5 : 7;
-    if (destination === "rod3" && destRings.length === winCount) {
-      alert(`You win! Moves: ${moves + 1}. Minimum possible: ${Math.pow(2, winCount) - 1}`);
-    }
-  };
+  destRings.push(ring);
+  setRings(source, sourceRings);
+  setRings(destination, destRings);
+  setMoves(prev => prev + 1);
 
-  // Background color for rods (highlight on hover/selection)
-  const getRodColor = (rod: RodName) => {
-    if (selectedRod === rod || hoveredRod === rod) return "white";
-    return "rgb(255, 238, 175)";
-  };
+  const winCount = ringsVariant === "three" ? 3 : ringsVariant === "five" ? 5 : 7;
+  if (destination === "rod3" && destRings.length === winCount) {
+    alert(`You win! Moves: ${moves + 1}. Minimum possible: ${Math.pow(2, winCount) - 1}`);
+  }
+};
 
   return (
     <div className="App">
-      <h1>Towers of Hanoi</h1>
-
-      <div className="controls">
-        <select
-          value={ringsVariant}
-          onChange={e => setRingsVariant(e.target.value as "three" | "five" | "seven")}
-        >
-          <option value="three">3 Rings</option>
-          <option value="five">5 Rings</option>
-          <option value="seven">7 Rings</option>
-        </select>
-        <button onClick={onStart}>Start</button>
-        <button onClick={onReset}>Reset</button>
-        <button onClick={() => setInstructionsVisible(prev => !prev)}>
-          {instructionsVisible ? "Hide Instructions" : "Show Instructions"}
-        </button>
-      </div>
-
+      <Header
+        setRingsVariant={setRingsVariant}
+        setInstructionsVisible={setInstructionsVisible}
+        onStart={onStart}
+        onReset={onReset}
+        instructionsVisible={instructionsVisible}
+        ringsVariant={ringsVariant}
+      />
       {instructionsVisible && (
         <div className="instructions">
-          Move all rings from Rod 1 to Rod 3. Only move one ring at a time, and no larger
-          ring can go on top of a smaller ring.
+            <h2>Instructions</h2>
+            <ul>
+              <li>Only one ring can be moved at a time.</li>
+              <li>A ring can only be placed on top of a larger ring or an empty rod.</li>
+              <li>Click on a rod to select it, then click on another rod to move the top ring.</li>
+              <li>Try to complete the puzzle in the fewest moves possible!</li>
+            </ul>
         </div>
       )}
-
-      <div className="rods-container" style={{ display: "flex", justifyContent: "space-around" }}>
-        {(["rod1", "rod2", "rod3"] as RodName[]).map(rod => (
-          <Rod
-            key={rod}
-            id={rod}
-            backgroundColor={getRodColor(rod)}
-            onClick={onRodClick}
-            onMouseEnter={() => setHoveredRod(rod)}
-            onMouseLeave={() => setHoveredRod(null)}
-          >
-            {getRings(rod).map((width, idx) => (
-              <Ring key={idx} width={width} index={idx} />
-            ))}
-          </Rod>
-        ))}
+      <div className="main-area">
+        <div
+          className="puzzle-container"
+          style={{ display: "flex", justifyContent: "space-around" }}
+        >
+          {(["rod1", "rod2", "rod3"] as RodName[]).map((rod) => (
+            <Rod
+              key={rod}
+              id={rod}
+              onDropRing={moveRing}
+            >
+              {(() => {
+                const rings = getRings(rod);
+                return rings.map((width, idx) => (
+                  <Ring key={idx} width={width} index={idx} rod={rod} isTop={idx === rings.length - 1} />
+                ));
+              })()}
+            </Rod>
+          ))}
+          <div className="moves">Moves: {moves}</div>
+        </div>
       </div>
-
-      <div className="moves">Moves: {moves}</div>
     </div>
   );
 };
