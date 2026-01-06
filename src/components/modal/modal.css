@@ -1,0 +1,109 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease;
+  border-left: 5px solid #4D96FF;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content.modal-error {
+  border-left-color: #FF6B6B;
+}
+
+.modal-content.modal-success {
+  border-left-color: #6BCB77;
+}
+
+.modal-content.modal-info {
+  border-left-color: #4D96FF;
+}
+
+.modal-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.modal-message {
+  margin: 0 0 1.5rem 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.modal-button {
+  background: linear-gradient(135deg, #4D96FF, #6BCB77);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.modal-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(77, 150, 255, 0.25);
+}
+
+.modal-button:active {
+  transform: translateY(0);
+}
+
+.modal-error .modal-button {
+  background: linear-gradient(135deg, #FF6B6B, #FF924C);
+}
+
+.modal-error .modal-button:hover {
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.25);
+}
+
+.modal-success .modal-button {
+  background: linear-gradient(135deg, #6BCB77, #00C9A7);
+}
+
+.modal-success .modal-button:hover {
+  box-shadow: 0 8px 20px rgba(107, 203, 119, 0.25);
+}

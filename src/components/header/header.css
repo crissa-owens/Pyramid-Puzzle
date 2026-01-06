@@ -1,7 +1,6 @@
 /* header.css */
 .header-container {
   text-align: center;
-  margin-bottom: 2rem;
   width: 100%;
   justify-content: center;
 }
@@ -17,6 +16,7 @@
   font-weight: 1000;
   margin: 0.4rem 0;
   background: linear-gradient(90deg, #FF6B6B 15%, #FF924C 30%, #FFD93D 45%, #6BCB77 50%, #00C9A7 60%, #4D96FF 75%, #9D4EDD 90%);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.12);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

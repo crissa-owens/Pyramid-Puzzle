@@ -1,10 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
 import Rod from "./components/rod/rod";
 import  Ring  from "./components/ring/ring";
 import Header from "./components/header/header";
+import Modal from "./components/modal/modal";
 
 type RodName = "rod1" | "rod2" | "rod3";
+
+const STORAGE_KEY = "pyramidPuzzleState";
+
+interface GameState {
+  rod1Rings: number[];
+  rod2Rings: number[];
+  rod3Rings: number[];
+  moves: number;
+  ringsVariant: "three" | "five" | "seven";
+}
 
 function App(): React.JSX.Element {
   // State for each rod: arrays of ring widths
@@ -15,6 +26,48 @@ function App(): React.JSX.Element {
   const [moves, setMoves] = useState(0);
   const [ringsVariant, setRingsVariant] = useState<"three" | "five" | "seven">("three");
   const [instructionsVisible, setInstructionsVisible] = useState(true);
+  
+  // Modal state
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
+  const [modalMessage, setModalMessage] = useState("");
+  const [modalType, setModalType] = useState<"error" | "success" | "info">("info");
+
+  // Load state from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const state: GameState = JSON.parse(saved);
+        setRod1Rings(state.rod1Rings);
+        setRod2Rings(state.rod2Rings);
+        setRod3Rings(state.rod3Rings);
+        setMoves(state.moves);
+        setRingsVariant(state.ringsVariant);
+      } catch (e) {
+        console.error("Failed to load saved state:", e);
+      }
+    }
+  }, []);
+
+  // Save state to localStorage whenever it changes
+  useEffect(() => {
+    const state: GameState = {
+      rod1Rings,
+      rod2Rings,
+      rod3Rings,
+      moves,
+      ringsVariant,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [rod1Rings, rod2Rings, rod3Rings, moves, ringsVariant]);
+
+  const showModal = (title: string, message: string, type: "error" | "success" | "info" = "info") => {
+    setModalTitle(title);
+    setModalMessage(message);
+    setModalType(type);
+    setModalOpen(true);
+  };
   
 
 
@@ -69,7 +122,7 @@ function App(): React.JSX.Element {
 
   const ring = sourceRings.pop()!;
   if (destRings.length && destRings[destRings.length - 1] < ring) {
-    alert("Cannot place larger ring on smaller ring.");
+    showModal("Invalid Move", "Cannot place a larger ring on a smaller ring.", "error");
     sourceRings.push(ring);
     return;
   }
@@ -81,12 +134,19 @@ function App(): React.JSX.Element {
 
   const winCount = ringsVariant === "three" ? 3 : ringsVariant === "five" ? 5 : 7;
   if (destination === "rod3" && destRings.length === winCount) {
-    alert(`You win! Moves: ${moves + 1}. Minimum possible: ${Math.pow(2, winCount) - 1}`);
+    showModal("🎉 You Win!", `Moves: ${moves + 1}\nMinimum possible: ${Math.pow(2, winCount) - 1}`, "success");
   }
 };
 
   return (
     <div className="App">
+      <Modal
+        isOpen={modalOpen}
+        title={modalTitle}
+        message={modalMessage}
+        type={modalType}
+        onClose={() => setModalOpen(false)}
+      />
       <Header
         setRingsVariant={setRingsVariant}
         setInstructionsVisible={setInstructionsVisible}

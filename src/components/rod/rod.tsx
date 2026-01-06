@@ -16,15 +16,17 @@ function Rod({
   children,
 }: RodProps): React.JSX.Element {
   return (
-    <div className="rod"
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={(e) => {
-        const sourceRod = e.dataTransfer.getData("sourceRod");
-        if (sourceRod) onDropRing(sourceRod as RodName, id as RodName);
-      }}
-    >
-    {children}
-    <div className="rod-base"></div>
+    <div className="rod-container"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          const sourceRod = e.dataTransfer.getData("sourceRod");
+          if (sourceRod) onDropRing(sourceRod as RodName, id as RodName);
+        }}>
+      <div className="rod"
+      >
+      {children}
+      <div className="rod-base"></div>
+    </div>
     </div>
 
   );
