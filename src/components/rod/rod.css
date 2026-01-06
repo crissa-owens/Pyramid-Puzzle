@@ -2,7 +2,7 @@
 .rod {
   width: 2vh;
   min-height: 28vh;
-  background: linear-gradient(180deg, #c9a66b 0%, #b58f4a 100%);
+  background: linear-gradient(180deg, var(--text-muted) 0%, var(--text) 100%);
   border-radius: 12px;
   display: flex;
   flex-direction: column-reverse;
@@ -20,7 +20,7 @@
 .rod-base {
   width: 24vh;
   height: 2vh;
-  background: linear-gradient(90deg, #8e6942, #6f4e2b);
+  background: var(--text);
   border-radius: 10px;
   position: relative;
   bottom: -1.6vh;

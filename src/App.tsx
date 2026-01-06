@@ -95,7 +95,9 @@ function App(): React.JSX.Element {
         instructionsVisible={instructionsVisible}
         ringsVariant={ringsVariant}
       />
-      {instructionsVisible && (
+
+      <div className="main-area">
+        {instructionsVisible && (
         <div className="instructions">
             <h2>Instructions</h2>
             <ul>
@@ -106,7 +108,7 @@ function App(): React.JSX.Element {
             </ul>
         </div>
       )}
-      <div className="main-area">
+        <div className="moves">Moves: {moves}</div>
         <div
           className="puzzle-container"
           style={{ display: "flex", justifyContent: "space-around" }}
@@ -125,7 +127,6 @@ function App(): React.JSX.Element {
               })()}
             </Rod>
           ))}
-          <div className="moves">Moves: {moves}</div>
         </div>
       </div>
     </div>
