@@ -1,3 +1,4 @@
+/* rod.tsx */
 import React from "react";
 import "./rod.css";
 
@@ -10,6 +11,16 @@ interface RodProps {
   children: React.ReactNode;
 }
 
+/**
+ * A rod component for the Pyramid Puzzle game that handles ring drops.
+ * 
+ * @component
+ * @param {RodProps} props - The component props
+ * @param {string} props.id - The unique identifier for the rod
+ * @param {(sourceRod: RodName, targetRod: RodName) => void} props.onDropRing - Callback function invoked when a ring is dropped on the rod
+ * @param {React.ReactNode} props.children - The ring elements to be rendered on the rod
+ * @returns {React.JSX.Element} A rod container with drag-over and drop handling capabilities
+ */
 function Rod({
   id,
   onDropRing,

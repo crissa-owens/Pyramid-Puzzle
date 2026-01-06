@@ -1,3 +1,4 @@
+/* header.tsx */
 import React from "react";
 import "./header.css";
 
@@ -8,9 +9,27 @@ interface HeaderProps {
     onReset: () => void;
     instructionsVisible: boolean;
     ringsVariant: "three" | "five" | "seven";
+    theme: "light" | "dark";
+    setTheme: (theme: "light" | "dark") => void;
 }
 
-function Header({setRingsVariant, setInstructionsVisible, onStart, onReset, instructionsVisible, ringsVariant}:HeaderProps): React.JSX.Element {
+/**
+ * Header component for the Pyramid Puzzle application.
+ * Displays the app title and provides controls for game configuration and settings.
+ * 
+ * @param {HeaderProps} props - The component props
+ * @param {Function} props.setRingsVariant - Function to set the number of rings (3, 5, or 7)
+ * @param {Function} props.setInstructionsVisible - Function to toggle instructions visibility
+ * @param {Function} props.onStart - Callback function triggered when Start button is clicked
+ * @param {Function} props.onReset - Callback function triggered when Reset button is clicked
+ * @param {boolean} props.instructionsVisible - Current visibility state of instructions
+ * @param {"three" | "five" | "seven"} props.ringsVariant - Current selected number of rings
+ * @param {"dark" | "light"} props.theme - Current theme setting
+ * @param {Function} props.setTheme - Function to update the theme and apply it to the document
+ * 
+ * @returns {React.JSX.Element} The rendered header component with controls
+ */
+function Header({setRingsVariant, setInstructionsVisible, onStart, onReset, instructionsVisible, ringsVariant, theme, setTheme}:HeaderProps): React.JSX.Element {
     
     return (
         <div className="header-container">
@@ -33,8 +52,9 @@ function Header({setRingsVariant, setInstructionsVisible, onStart, onReset, inst
                         {instructionsVisible ? "Hide Instructions" : "Show Instructions"}
                     </button>
                     <button onClick={() => {
-                        const current = document.documentElement.getAttribute("data-theme");
-                        document.documentElement.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+                        const newTheme = theme === "dark" ? "light" : "dark";
+                        setTheme(newTheme);
+                        document.documentElement.setAttribute("data-theme", newTheme);
                         }}>
                         Toggle Theme
                     </button>
